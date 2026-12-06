@@ -1,3 +1,4 @@
+
 /* =========================================
    NEXORA AI - MAIN APPLICATION
    ========================================= */
@@ -38,7 +39,7 @@ const translations = {
     generate:"Üretim bağlantısı bekleniyor",
     notConnected:"Henüz bir AI sağlayıcısı bağlanmadı. Bu ekrandan gerçek üretim yapılmaz.",
     result:"SONUÇ ALANI", resultEmpty:"Yaratımın burada görünecek",
-    resultSub:"AI motoru bağlandığında oluşturduğun içerikler bu alanda gösterilecek."
+    resultSub:"Oluşturduğun içerikler bu alanda gösterilecek."
   },
 
   en: {
@@ -76,7 +77,7 @@ const translations = {
     generate:"Waiting for generation integration",
     notConnected:"No AI provider is connected yet. This screen does not generate real content.",
     result:"RESULT AREA", resultEmpty:"Your creation will appear here",
-    resultSub:"Your generated content will appear here once an AI engine is connected."
+    resultSub:"Your generated content will appear here."
   }
 };
 
@@ -172,7 +173,7 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================
-   NEXORA AI - IMAGE GENERATION
+   NEXORA AI - IMAGE GENERATION + DOWNLOAD
    ========================================= */
 
 $("#generateBtn")?.addEventListener("click", async () => {
@@ -204,7 +205,6 @@ $("#generateBtn")?.addEventListener("click", async () => {
   }
 
   button.disabled = true;
-
   const buttonText = button.querySelector("span");
 
   if (buttonText) {
@@ -267,7 +267,58 @@ $("#generateBtn")?.addEventListener("click", async () => {
     image.src = result.dataURI;
     image.alt = prompt;
 
-    notify("Görsel başarıyla oluşturuldu!");
+    // Görsel indirme butonu
+    let downloadButton =
+      resultPanel.querySelector("#nexoraDownloadImage");
+
+    if (!downloadButton) {
+      downloadButton = document.createElement("button");
+      downloadButton.id = "nexoraDownloadImage";
+      downloadButton.type = "button";
+      downloadButton.textContent =
+        lang === "tr" ? "⬇ Görseli İndir" : "⬇ Download Image";
+
+      downloadButton.style.cssText = `
+        display:block;
+        width:100%;
+        margin-top:15px;
+        padding:14px;
+        border:0;
+        border-radius:10px;
+        background:linear-gradient(110deg,#762cff,#167bff);
+        color:white;
+        font-size:15px;
+        font-weight:bold;
+        cursor:pointer;
+      `;
+
+      resultPanel.appendChild(downloadButton);
+
+      downloadButton.addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.href = image.src;
+        link.download = "NEXORA-AI-" + Date.now() + ".png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        notify(
+          lang === "tr"
+            ? "Görsel indirme başlatıldı!"
+            : "Image download started!"
+        );
+      });
+    } else {
+      downloadButton.textContent =
+        lang === "tr" ? "⬇ Görseli İndir" : "⬇ Download Image";
+    }
+
+    notify(
+      lang === "tr"
+        ? "Görsel başarıyla oluşturuldu!"
+        : "Image generated successfully!"
+    );
 
   } catch (error) {
     notify("Hata: " + error.message);
@@ -317,7 +368,6 @@ const NEXORA_SUPABASE_KEY =
 
 async function startNexoraAccount() {
   try {
-
     if (
       !NEXORA_SUPABASE_KEY ||
       !NEXORA_SUPABASE_KEY.startsWith("sb_publishable_")
