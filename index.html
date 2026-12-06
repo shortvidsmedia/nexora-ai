@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -179,7 +180,7 @@
             <span class="notice-icon">i</span>
             <div>
               <b data-i18n="previewTitle">Geliştirme önizlemesi</b>
-              <p data-i18n="previewText">Bu ilk sürüm arayüz ve gezinme prototipidir. Gerçek AI üretimi, güvenli sunucu bağlantıları eklendikten sonra açılacaktır.</p>
+              <p data-i18n="previewText">Görsel Studio şu anda aktif. Diğer stüdyo bağlantıları geliştirme aşamasındadır.</p>
             </div>
           </div>
         </div>
@@ -238,7 +239,7 @@
               <b>✧</b>
             </button>
 
-            <p class="form-hint">NEXORA AI görsel motoru aktif. Fikrini yaz ve üretmeye başla.</p>
+            <p class="form-hint" data-i18n="formHint">NEXORA AI görsel motoru aktif. Fikrini yaz ve üretmeye başla.</p>
           </div>
 
           <div class="result-panel">
@@ -247,10 +248,24 @@
               <span>✧ NEXORA</span>
             </div>
 
-            <div class="empty-result">
+            <div class="empty-result" id="nexoraEmptyResult">
               <div class="empty-symbol">✧</div>
               <b data-i18n="resultEmpty">Yaratımın burada görünecek</b>
-              <p data-i18n="resultSub">AI motoru bağlandığında oluşturduğun içerikler bu alanda gösterilecek.</p>
+              <p data-i18n="resultSub">Oluşturduğun içerikler bu alanda gösterilecek.</p>
+            </div>
+
+            <img
+              id="nexoraGeneratedImage"
+              alt="NEXORA AI generated image"
+              style="display:none;width:100%;height:auto;max-height:600px;object-fit:contain;border-radius:14px;margin-top:15px;"
+            >
+
+            <div id="nexoraResultActions" style="display:none;margin-top:15px;">
+              <button
+                id="nexoraDownloadImage"
+                type="button"
+                style="display:block;width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(110deg,#762cff,#167bff);color:white;font-size:15px;font-weight:bold;cursor:pointer;"
+              >⬇ Görseli İndir</button>
             </div>
           </div>
         </div>
@@ -260,6 +275,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
