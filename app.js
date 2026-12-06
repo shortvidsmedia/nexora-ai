@@ -1,4 +1,3 @@
-
 /* =========================================
    NEXORA AI - MAIN APPLICATION
    ========================================= */
@@ -171,17 +170,122 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeMobileMenu();
 });
 
-$("#generateBtn")?.addEventListener("click", () => {
+
+/* =========================================
+   NEXORA AI - IMAGE GENERATION
+   ========================================= */
+
+$("#generateBtn")?.addEventListener("click", async () => {
+  const button = $("#generateBtn");
+  const prompt = $("#promptInput")?.value.trim();
   const toast = $("#toast");
-  if (!toast) return;
+  const resultPanel = document.querySelector(".result-panel");
 
-  toast.textContent = lang === "tr"
-    ? "AI motoru henüz bağlanmadı. Bu özellik entegrasyondan sonra açılacak."
-    : "AI engine is not connected yet. This feature will be enabled after integration.";
+  const notify = message => {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3500);
+  };
 
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2600);
+  if (!prompt) {
+    notify("Önce bir görsel açıklaması yazmalısın.");
+    return;
+  }
+
+  if (!window.nexoraClient) {
+    notify("Hesap bağlantısı henüz hazır değil.");
+    return;
+  }
+
+  if (!resultPanel) {
+    notify("Sonuç alanı bulunamadı.");
+    return;
+  }
+
+  button.disabled = true;
+
+  const buttonText = button.querySelector("span");
+
+  if (buttonText) {
+    buttonText.textContent = "Görsel hazırlanıyor...";
+  }
+
+  try {
+    const { data, error } =
+      await window.nexoraClient.auth.getSession();
+
+    if (error) throw error;
+
+    const token = data.session?.access_token;
+
+    if (!token) {
+      throw new Error("Devam etmek için giriş yapmalısın.");
+    }
+
+    const style =
+      $("#styleSelect")?.selectedOptions[0]?.textContent || "";
+
+    const format = $("#formatSelect")?.value || "16:9";
+
+    const response = await fetch(
+      "https://frosty-river-ec2b.disqoraofficial.workers.dev/generate-image",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          prompt: `${prompt}. Style: ${style}. Aspect ratio: ${format}.`
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Görsel üretilemedi.");
+    }
+
+    if (!result.dataURI) {
+      throw new Error("Sunucudan görsel verisi gelmedi.");
+    }
+
+    resultPanel.querySelector(".empty-result")?.remove();
+
+    let image = resultPanel.querySelector("#nexoraGeneratedImage");
+
+    if (!image) {
+      image = document.createElement("img");
+      image.id = "nexoraGeneratedImage";
+      image.style.cssText =
+        "display:block;width:100%;height:auto;max-height:600px;object-fit:contain;border-radius:14px;margin-top:15px;";
+      resultPanel.appendChild(image);
+    }
+
+    image.src = result.dataURI;
+    image.alt = prompt;
+
+    notify("Görsel başarıyla oluşturuldu!");
+
+  } catch (error) {
+    notify("Hata: " + error.message);
+
+  } finally {
+    button.disabled = false;
+
+    if (buttonText) {
+      buttonText.textContent =
+        lang === "tr" ? "Görsel Oluştur" : "Generate Image";
+    }
+  }
 });
+
+
+/* =========================================
+   NEXORA AI - UPGRADE BUTTONS
+   ========================================= */
 
 document.querySelectorAll(".upgrade-btn").forEach(button => {
   button.addEventListener("click", () => {
@@ -509,6 +613,7 @@ async function startNexoraAccount() {
 
       } catch (error) {
         showMessage("Hata: " + error.message);
+
       } finally {
         submit.disabled = false;
       }
@@ -579,4 +684,3 @@ async function startNexoraAccount() {
 }
 
 startNexoraAccount();
-         
