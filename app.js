@@ -160,11 +160,17 @@ function closeMobileMenu() {
   $("#sidebar")?.classList.remove("open");
 }
 
+/* =========================================
+   NEXORA AI - VIEW NAVIGATION
+   ========================================= */
+
 function showView(view) {
   const home = view === "home";
+  const video = view === "video";
 
   $("#homeView")?.classList.toggle("hidden", !home);
-  $("#toolView")?.classList.toggle("hidden", home);
+  $("#toolView")?.classList.toggle("hidden", home || video);
+  $("#videoView")?.classList.toggle("hidden", !video);
 
   document.querySelectorAll(".nav-item[data-view]").forEach(button => {
     button.classList.toggle("active", button.dataset.view === view);
@@ -173,10 +179,20 @@ function showView(view) {
   if (!home) {
     const keys = descriptions[view] || descriptions.image;
 
-    $("#toolTitle").textContent = translations[lang][keys[0]];
-    $("#toolDesc").textContent = translations[lang][keys[1]];
-    $("#crumb").textContent = translations[lang][keys[0]];
-  } else {
+    if ($("#crumb")) {
+      $("#crumb").textContent = translations[lang][keys[0]];
+    }
+
+    if (!video) {
+      if ($("#toolTitle")) {
+        $("#toolTitle").textContent = translations[lang][keys[0]];
+      }
+
+      if ($("#toolDesc")) {
+        $("#toolDesc").textContent = translations[lang][keys[1]];
+      }
+    }
+  } else if ($("#crumb")) {
     $("#crumb").textContent = translations[lang].overview;
   }
 
@@ -221,7 +237,6 @@ document.addEventListener("keydown", event => {
 
 /* =========================================
    NEXORA AI - IMAGE DOWNLOAD
-   Android-friendly Blob download
    ========================================= */
 
 async function downloadGeneratedImage() {
@@ -240,7 +255,6 @@ async function downloadGeneratedImage() {
   }
 
   try {
-    // Data URI verisini Blob'a dönüştür.
     const response = await fetch(image.src);
 
     if (!response.ok) {
@@ -259,7 +273,6 @@ async function downloadGeneratedImage() {
     link.click();
     link.remove();
 
-    // Android tarayıcısının dosyayı işlemesi için süre tanı.
     setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
 
     notify(translations[lang].downloadStarted);
@@ -267,7 +280,6 @@ async function downloadGeneratedImage() {
   } catch (error) {
     console.error("NEXORA download error:", error);
 
-    // Blob yöntemi başarısız olursa doğrudan data URI indir.
     try {
       const fallbackLink = document.createElement("a");
       fallbackLink.href = image.src;
@@ -378,17 +390,14 @@ $("#generateBtn")?.addEventListener("click", async () => {
       throw new Error(translations[lang].serverImageMissing);
     }
 
-    // Eski görseli yenisiyle değiştir.
     image.src = result.dataURI;
     image.alt = prompt;
     image.style.display = "block";
 
-    // Boş sonuç alanını gizle.
     if (emptyResult) {
       emptyResult.style.display = "none";
     }
 
-    // İndirme butonunu görünür yap.
     resultActions.style.display = "block";
 
     const downloadButton = $("#nexoraDownloadImage");
@@ -414,6 +423,7 @@ $("#generateBtn")?.addEventListener("click", async () => {
 });
 
 
+
 /* =========================================
    NEXORA AI - UPGRADE BUTTONS
    ========================================= */
@@ -423,7 +433,6 @@ document.querySelectorAll(".upgrade-btn").forEach(button => {
     notify(translations[lang].upgradeMessage, 2600);
   });
 });
-
 
 /* =========================================
    NEXORA AI - SUPABASE AUTHENTICATION
@@ -435,7 +444,6 @@ const NEXORA_SUPABASE_URL =
 const NEXORA_SUPABASE_KEY =
   "sb_publishable_VYp9dwoFqXocFqrOeViRJw_MPvhRF_n";
 
-
 async function startNexoraAccount() {
   try {
     if (
@@ -445,7 +453,6 @@ async function startNexoraAccount() {
       throw new Error("Supabase Publishable Key eksik veya geçersiz.");
     }
 
-    // Supabase kütüphanesini yükle.
     if (!window.supabase) {
       await new Promise((resolve, reject) => {
         const script = document.createElement("script");
@@ -469,7 +476,6 @@ async function startNexoraAccount() {
 
     window.nexoraClient = db;
 
-    // Hesap arayüzünü daha önce oluşturduysak tekrar oluşturma.
     if (document.getElementById("nexoraAccount")) return;
 
     const style = document.createElement("style");
@@ -680,7 +686,6 @@ async function startNexoraAccount() {
       console.log("NEXORA profil:", data);
     }
 
-    // Giriş ve kayıt işlemleri.
     el("nexoraForm").addEventListener("submit", async event => {
       event.preventDefault();
 
@@ -780,7 +785,6 @@ async function startNexoraAccount() {
       }
     });
 
-    // İlk oturum kontrolü.
     const { data: sessionData, error: sessionError } =
       await db.auth.getSession();
 
@@ -788,7 +792,6 @@ async function startNexoraAccount() {
 
     await updateAccount(sessionData.session?.user || null);
 
-    // Oturum değişikliklerini dinle.
     db.auth.onAuthStateChange((_event, session) => {
       updateAccount(session?.user || null);
     });
@@ -802,3 +805,4 @@ async function startNexoraAccount() {
 
 setLanguage("tr");
 startNexoraAccount();
+           
