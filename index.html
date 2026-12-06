@@ -11,11 +11,13 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
   <div class="app-shell">
+
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="NEXORA AI home">
         <span class="brand-mark">N</span>
@@ -56,6 +58,7 @@
     </aside>
 
     <main class="main-area">
+
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
 
@@ -73,19 +76,25 @@
         </div>
       </header>
 
+      <!-- ANA SAYFA -->
+
       <section class="content" id="homeView">
+
         <div class="welcome-row">
           <div>
             <div class="eyebrow">
               <span></span>
               <span data-i18n="creativeWorkspace">YENİ NESİL YARATICI ÇALIŞMA ALANI</span>
             </div>
+
             <h1>
               <span data-i18n="welcome">Hayal et.</span>
               <span class="gradient-text" data-i18n="create">NEXORA ile üret.</span>
             </h1>
+
             <p data-i18n="welcomeSub">Fikirlerini görsele, videoya, sese ve çok daha fazlasına dönüştür.</p>
           </div>
+
           <div class="date-chip">✦ <span data-i18n="earlyAccess">EARLY ACCESS</span></div>
         </div>
 
@@ -94,6 +103,7 @@
             <div class="hero-tag" data-i18n="allInOne">ALL-IN-ONE AI CREATIVE STUDIO</div>
             <h2 data-i18n="heroTitle">Yaratıcılığının<br>yeni merkezi.</h2>
             <p data-i18n="heroSub">Tek bir alanda fikir üret, içeriklerini planla ve yaratıcı iş akışını yönet.</p>
+
             <button class="primary-btn" data-view="image">
               <span data-i18n="startCreating">Üretmeye Başla</span><b>↗</b>
             </button>
@@ -123,6 +133,7 @@
         </div>
 
         <div class="studio-grid">
+
           <button class="studio-card image-card" data-view="image">
             <span class="card-icon">▧</span><span class="card-arrow">↗</span>
             <h3 data-i18n="image">Görsel Studio</h3>
@@ -157,6 +168,7 @@
             <p data-i18n="textDesc">Senaryo, fikir, başlık ve metin oluştur.</p>
             <small>AI WRITING</small>
           </button>
+
         </div>
 
         <div class="bottom-grid">
@@ -192,17 +204,23 @@
         </footer>
       </section>
 
+      <!-- GÖRSEL STUDIO -->
+
       <section class="tool-view hidden" id="toolView">
+
         <div class="tool-header">
           <button class="back-link" id="backHome">← <span data-i18n="back">Genel Bakış</span></button>
+
           <div class="eyebrow">
             <span></span><span data-i18n="studioModule">STÜDYO MODÜLÜ</span>
           </div>
+
           <h1 id="toolTitle">Görsel Studio</h1>
           <p id="toolDesc"></p>
         </div>
 
         <div class="tool-workspace">
+
           <div class="prompt-panel">
             <label for="promptInput" data-i18n="yourPrompt">FİKRİN / PROMPT'UN</label>
 
@@ -214,6 +232,7 @@
             ></textarea>
 
             <div class="prompt-controls">
+
               <label class="select-label">
                 <span data-i18n="style">Stil</span>
                 <select id="styleSelect">
@@ -232,6 +251,7 @@
                   <option>9:16</option>
                 </select>
               </label>
+
             </div>
 
             <button class="primary-btn generate-btn" id="generateBtn">
@@ -267,14 +287,128 @@
                 style="display:block;width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(110deg,#762cff,#167bff);color:white;font-size:15px;font-weight:bold;cursor:pointer;"
               >⬇ Görseli İndir</button>
             </div>
+
           </div>
         </div>
       </section>
+
+      <!-- VIDEO STUDIO -->
+
+      <section class="tool-view hidden" id="videoView">
+
+        <div class="tool-header">
+          <button class="back-link" type="button" data-view="home">
+            ← <span data-i18n="back">Genel Bakış</span>
+          </button>
+
+          <div class="eyebrow">
+            <span></span>
+            <span>VIDEO CREATION STUDIO</span>
+          </div>
+
+          <h1>Video Studio</h1>
+          <p>Fikirlerini hareketli sahnelere dönüştür.</p>
+        </div>
+
+        <div class="tool-workspace">
+
+          <div class="prompt-panel">
+
+            <label for="videoPrompt">VİDEO AÇIKLAMASI / PROMPT</label>
+
+            <textarea
+              id="videoPrompt"
+              rows="6"
+              placeholder="Oluşturmak istediğin videoyu ayrıntılı olarak anlat..."
+            ></textarea>
+
+            <div class="prompt-controls">
+
+              <label class="select-label">
+                <span>Video süresi</span>
+                <select id="videoDuration">
+                  <option value="5">5 saniye</option>
+                  <option value="10">10 saniye</option>
+                </select>
+              </label>
+
+              <label class="select-label">
+                <span>Video formatı</span>
+                <select id="videoFormat">
+                  <option value="9:16">9:16 Dikey</option>
+                  <option value="16:9">16:9 Yatay</option>
+                  <option value="1:1">1:1 Kare</option>
+                </select>
+              </label>
+
+            </div>
+
+            <label class="select-label" for="videoImage">
+              <span>Başlangıç görseli (isteğe bağlı)</span>
+              <input
+                id="videoImage"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+              >
+            </label>
+
+            <button
+              class="primary-btn generate-btn"
+              id="videoGenerateBtn"
+              type="button"
+              disabled
+              style="opacity:.55;cursor:not-allowed;"
+            >
+              <span>Video Motoru Bekleniyor</span>
+              <b>▷</b>
+            </button>
+
+            <p class="form-hint">
+              Video üretim motoru henüz bağlanmadı. Bu alan hazır olduğunda
+              gerçek video üretimi etkinleştirilecek.
+            </p>
+
+          </div>
+
+          <div class="result-panel">
+
+            <div class="result-top">
+              <b>VİDEO SONUCU</b>
+              <span>✧ NEXORA</span>
+            </div>
+
+            <div class="empty-result" id="nexoraVideoEmpty">
+              <div class="empty-symbol">▷</div>
+              <b>Videon burada görünecek</b>
+              <p>Video motoru bağlandığında oluşturduğun videoyu burada izleyebileceksin.</p>
+            </div>
+
+            <video
+              id="nexoraGeneratedVideo"
+              controls
+              playsinline
+              style="display:none;width:100%;max-height:600px;border-radius:14px;margin-top:15px;"
+            ></video>
+
+            <div id="nexoraVideoActions" style="display:none;margin-top:15px;">
+              <a
+                id="nexoraDownloadVideo"
+                href="#"
+                download="nexora-video.mp4"
+                style="display:block;text-align:center;width:100%;box-sizing:border-box;padding:15px;border-radius:10px;background:linear-gradient(110deg,#762cff,#167bff);color:white;font-size:15px;font-weight:bold;text-decoration:none;"
+              >⬇ Videoyu İndir</a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
+
 </body>
 </html>
