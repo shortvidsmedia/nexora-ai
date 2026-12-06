@@ -11,13 +11,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" aria-label="NEXORA AI home">
-        <span class="brand-mark">N</span><span class="brand-name">NEXORA<span> AI</span><small>CREATE BEYOND LIMITS</small></span>
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NEXORA<span> AI</span><small>CREATE BEYOND LIMITS</small></span>
       </a>
+
       <div class="workspace-label" data-i18n="workspace">ÇALIŞMA ALANI</div>
+
       <nav class="main-nav">
         <button class="nav-item active" data-view="home"><span>⌂</span><b data-i18n="overview">Genel Bakış</b></button>
         <button class="nav-item" data-view="image"><span>▧</span><b data-i18n="image">Görsel Studio</b><em>NEW</em></button>
@@ -26,48 +31,235 @@
         <button class="nav-item" data-view="voice"><span>◖</span><b data-i18n="voice">Ses Studio</b></button>
         <button class="nav-item" data-view="text"><span>✎</span><b data-i18n="text">Metin Studio</b></button>
       </nav>
+
       <div class="sidebar-bottom">
-        <div class="credits-card"><div class="credits-top"><span data-i18n="credits">KULLANIM KREDİSİ</span><strong>—</strong></div><div class="credit-track"><i></i></div><p data-i18n="creditsNote">AI bağlantısı kurulunca krediler burada görünecek.</p></div>
-        <button class="nav-item settings" data-view="settings"><span>⚙</span><b data-i18n="settings">Ayarlar</b></button>
-        <div class="profile"><div class="avatar">N</div><div><b>NEXORA User</b><small data-i18n="freePreview">Ücretsiz önizleme</small></div><span class="dots">•••</span></div>
+        <div class="credits-card">
+          <div class="credits-top">
+            <span data-i18n="credits">KULLANIM KREDİSİ</span>
+            <strong>—</strong>
+          </div>
+          <div class="credit-track"><i></i></div>
+          <p data-i18n="creditsNote">AI bağlantısı kurulunca krediler burada görünecek.</p>
+        </div>
+
+        <button class="nav-item settings" data-view="settings">
+          <span>⚙</span><b data-i18n="settings">Ayarlar</b>
+        </button>
+
+        <div class="profile">
+          <div class="avatar">N</div>
+          <div><b>NEXORA User</b><small data-i18n="freePreview">Ücretsiz önizleme</small></div>
+          <span class="dots">•••</span>
+        </div>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
-        <div class="breadcrumb"><span>NEXORA AI</span><i>/</i><b id="crumb" data-i18n="overview">Genel Bakış</b></div>
-        <div class="top-actions"><span class="status"><i></i><span data-i18n="systemPreview">SİSTEM ÖNİZLEME</span></span><button class="lang-btn" id="langBtn">EN</button><button class="upgrade-btn" data-i18n="upgrade">Pro'ya Geç ↗</button></div>
+
+        <div class="breadcrumb">
+          <span>NEXORA AI</span><i>/</i>
+          <b id="crumb" data-i18n="overview">Genel Bakış</b>
+        </div>
+
+        <div class="top-actions">
+          <span class="status">
+            <i></i><span data-i18n="systemPreview">SİSTEM ÖNİZLEME</span>
+          </span>
+          <button class="lang-btn" id="langBtn">EN</button>
+          <button class="upgrade-btn" data-i18n="upgrade">Pro'ya Geç ↗</button>
+        </div>
       </header>
 
       <section class="content" id="homeView">
-        <div class="welcome-row"><div><div class="eyebrow"><span></span><span data-i18n="creativeWorkspace">YENİ NESİL YARATICI ÇALIŞMA ALANI</span></div><h1><span data-i18n="welcome">Hayal et.</span> <span class="gradient-text" data-i18n="create">NEXORA ile üret.</span></h1><p data-i18n="welcomeSub">Fikirlerini görsele, videoya, sese ve çok daha fazlasına dönüştür.</p></div><div class="date-chip">✦ <span data-i18n="earlyAccess">EARLY ACCESS</span></div></div>
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">
+              <span></span>
+              <span data-i18n="creativeWorkspace">YENİ NESİL YARATICI ÇALIŞMA ALANI</span>
+            </div>
+            <h1>
+              <span data-i18n="welcome">Hayal et.</span>
+              <span class="gradient-text" data-i18n="create">NEXORA ile üret.</span>
+            </h1>
+            <p data-i18n="welcomeSub">Fikirlerini görsele, videoya, sese ve çok daha fazlasına dönüştür.</p>
+          </div>
+          <div class="date-chip">✦ <span data-i18n="earlyAccess">EARLY ACCESS</span></div>
+        </div>
 
         <div class="hero-panel">
-          <div class="hero-copy"><div class="hero-tag" data-i18n="allInOne">ALL-IN-ONE AI CREATIVE STUDIO</div><h2 data-i18n="heroTitle">Yaratıcılığının<br>yeni merkezi.</h2><p data-i18n="heroSub">Tek bir alanda fikir üret, içeriklerini planla ve yaratıcı iş akışını yönet.</p><button class="primary-btn" data-view="image"><span data-i18n="startCreating">Üretmeye Başla</span><b>↗</b></button></div>
-          <div class="orb-scene"><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><div class="orb-core"><span>N</span></div><div class="orb-spark spark-a"></div><div class="orb-spark spark-b"></div><div class="orb-spark spark-c"></div></div>
-          <div class="hero-foot"><span>✧ MULTIMODAL WORKSPACE</span><span>01 / 05</span></div>
+          <div class="hero-copy">
+            <div class="hero-tag" data-i18n="allInOne">ALL-IN-ONE AI CREATIVE STUDIO</div>
+            <h2 data-i18n="heroTitle">Yaratıcılığının<br>yeni merkezi.</h2>
+            <p data-i18n="heroSub">Tek bir alanda fikir üret, içeriklerini planla ve yaratıcı iş akışını yönet.</p>
+            <button class="primary-btn" data-view="image">
+              <span data-i18n="startCreating">Üretmeye Başla</span><b>↗</b>
+            </button>
+          </div>
+
+          <div class="orb-scene">
+            <div class="orb-ring ring-a"></div>
+            <div class="orb-ring ring-b"></div>
+            <div class="orb-core"><span>N</span></div>
+            <div class="orb-spark spark-a"></div>
+            <div class="orb-spark spark-b"></div>
+            <div class="orb-spark spark-c"></div>
+          </div>
+
+          <div class="hero-foot">
+            <span>✧ MULTIMODAL WORKSPACE</span>
+            <span>01 / 05</span>
+          </div>
         </div>
 
-        <div class="section-heading"><div><span class="eyebrow" data-i18n="tools">ARAÇLAR</span><h2 data-i18n="chooseStudio">Bir stüdyo seç</h2></div><span class="muted" data-i18n="modules">5 MODÜL</span></div>
-        <div class="studio-grid">
-          <button class="studio-card image-card" data-view="image"><span class="card-icon">▧</span><span class="card-arrow">↗</span><h3 data-i18n="image">Görsel Studio</h3><p data-i18n="imageDesc">Metinden görsel, konsept ve yaratıcı tasarımlar.</p><small>IMAGE GENERATION</small></button>
-          <button class="studio-card video-card" data-view="video"><span class="card-icon">▷</span><span class="card-arrow">↗</span><h3 data-i18n="video">Video Studio</h3><p data-i18n="videoDesc">Fikirlerini hareketli sahnelere dönüştür.</p><small>VIDEO CREATION</small></button>
-          <button class="studio-card music-card" data-view="music"><span class="card-icon">♫</span><span class="card-arrow">↗</span><h3 data-i18n="music">Müzik Studio</h3><p data-i18n="musicDesc">Müzik, atmosfer ve ses fikirleri geliştir.</p><small>MUSIC GENERATION</small></button>
-          <button class="studio-card voice-card" data-view="voice"><span class="card-icon">◖</span><span class="card-arrow">↗</span><h3 data-i18n="voice">Ses Studio</h3><p data-i18n="voiceDesc">Seslendirme ve ses iş akışlarını yönet.</p><small>VOICE & AUDIO</small></button>
-          <button class="studio-card text-card" data-view="text"><span class="card-icon">✎</span><span class="card-arrow">↗</span><h3 data-i18n="text">Metin Studio</h3><p data-i18n="textDesc">Senaryo, fikir, başlık ve metin oluştur.</p><small>AI WRITING</small></button>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-i18n="tools">ARAÇLAR</span>
+            <h2 data-i18n="chooseStudio">Bir stüdyo seç</h2>
+          </div>
+          <span class="muted" data-i18n="modules">5 MODÜL</span>
         </div>
-        <div class="bottom-grid"><div class="info-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="quickStart">HIZLI BAŞLANGIÇ</span><h3 data-i18n="howItWorks">Nasıl çalışır?</h3></div><span class="mini-icon">✧</span></div><div class="steps"><div><b>01</b><span data-i18n="stepOne">Bir stüdyo seç</span></div><div><b>02</b><span data-i18n="stepTwo">Fikrini ve ayarlarını gir</span></div><div><b>03</b><span data-i18n="stepThree">AI bağlantısı aktif olduğunda üret</span></div></div></div><div class="notice-panel"><span class="notice-icon">i</span><div><b data-i18n="previewTitle">Geliştirme önizlemesi</b><p data-i18n="previewText">Bu ilk sürüm arayüz ve gezinme prototipidir. Gerçek AI üretimi, güvenli sunucu bağlantıları eklendikten sonra açılacaktır.</p></div></div></div>
-        <footer>© 2026 NEXORA AI <span>CREATE BEYOND LIMITS.</span><span data-i18n="footerPreview">İLK SÜRÜM · ÖNİZLEME</span></footer>
+
+        <div class="studio-grid">
+          <button class="studio-card image-card" data-view="image">
+            <span class="card-icon">▧</span><span class="card-arrow">↗</span>
+            <h3 data-i18n="image">Görsel Studio</h3>
+            <p data-i18n="imageDesc">Metinden görsel, konsept ve yaratıcı tasarımlar.</p>
+            <small>IMAGE GENERATION</small>
+          </button>
+
+          <button class="studio-card video-card" data-view="video">
+            <span class="card-icon">▷</span><span class="card-arrow">↗</span>
+            <h3 data-i18n="video">Video Studio</h3>
+            <p data-i18n="videoDesc">Fikirlerini hareketli sahnelere dönüştür.</p>
+            <small>VIDEO CREATION</small>
+          </button>
+
+          <button class="studio-card music-card" data-view="music">
+            <span class="card-icon">♫</span><span class="card-arrow">↗</span>
+            <h3 data-i18n="music">Müzik Studio</h3>
+            <p data-i18n="musicDesc">Müzik, atmosfer ve ses fikirleri geliştir.</p>
+            <small>MUSIC GENERATION</small>
+          </button>
+
+          <button class="studio-card voice-card" data-view="voice">
+            <span class="card-icon">◖</span><span class="card-arrow">↗</span>
+            <h3 data-i18n="voice">Ses Studio</h3>
+            <p data-i18n="voiceDesc">Seslendirme ve ses iş akışlarını yönet.</p>
+            <small>VOICE & AUDIO</small>
+          </button>
+
+          <button class="studio-card text-card" data-view="text">
+            <span class="card-icon">✎</span><span class="card-arrow">↗</span>
+            <h3 data-i18n="text">Metin Studio</h3>
+            <p data-i18n="textDesc">Senaryo, fikir, başlık ve metin oluştur.</p>
+            <small>AI WRITING</small>
+          </button>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="info-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow" data-i18n="quickStart">HIZLI BAŞLANGIÇ</span>
+                <h3 data-i18n="howItWorks">Nasıl çalışır?</h3>
+              </div>
+              <span class="mini-icon">✧</span>
+            </div>
+
+            <div class="steps">
+              <div><b>01</b><span data-i18n="stepOne">Bir stüdyo seç</span></div>
+              <div><b>02</b><span data-i18n="stepTwo">Fikrini ve ayarlarını gir</span></div>
+              <div><b>03</b><span data-i18n="stepThree">AI bağlantısı aktif olduğunda üret</span></div>
+            </div>
+          </div>
+
+          <div class="notice-panel">
+            <span class="notice-icon">i</span>
+            <div>
+              <b data-i18n="previewTitle">Geliştirme önizlemesi</b>
+              <p data-i18n="previewText">Bu ilk sürüm arayüz ve gezinme prototipidir. Gerçek AI üretimi, güvenli sunucu bağlantıları eklendikten sonra açılacaktır.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          © 2026 NEXORA AI
+          <span>CREATE BEYOND LIMITS.</span>
+          <span data-i18n="footerPreview">İLK SÜRÜM · ÖNİZLEME</span>
+        </footer>
       </section>
 
       <section class="tool-view hidden" id="toolView">
-        <div class="tool-header"><button class="back-link" id="backHome">← <span data-i18n="back">Genel Bakış</span></button><div class="eyebrow"><span></span><span data-i18n="studioModule">STÜDYO MODÜLÜ</span></div><h1 id="toolTitle">Görsel Studio</h1><p id="toolDesc"></p></div>
-        <div class="tool-workspace"><div class="prompt-panel"><label for="promptInput" data-i18n="yourPrompt">FİKRİN / PROMPT'UN</label><textarea id="promptInput" rows="5" data-placeholder="promptPlaceholder" placeholder="Nasıl bir içerik oluşturmak istiyorsun?"></textarea><div class="prompt-controls"><label class="select-label"><span data-i18n="style">Stil</span><select id="styleSelect"><option data-i18n="cinematic">Sinematik</option><option data-i18n="minimal">Minimal</option><option data-i18n="realistic">Gerçekçi</option><option data-i18n="fantasy">Fantezi</option></select></label><label class="select-label"><span data-i18n="format">Format</span><select id="formatSelect"><option>16:9</option><option>1:1</option><option>9:16</option></select></label></div><button class="primary-btn generate-btn" id="generateBtn"><span data-i18n="generate">Üretim bağlantısı bekleniyor</span><b>✧</b></button><p class="form-hint" data-i18n="notConnected">Henüz bir AI sağlayıcısı bağlanmadı. Bu ekrandan gerçek üretim yapılmaz.</p></div><div class="result-panel"><div class="result-top"><b data-i18n="result">SONUÇ ALANI</b><span>✧ NEXORA</span></div><div class="empty-result"><div class="empty-symbol">✧</div><b data-i18n="resultEmpty">Yaratımın burada görünecek</b><p data-i18n="resultSub">AI motoru bağlandığında oluşturduğun içerikler bu alanda gösterilecek.</p></div></div></div>
+        <div class="tool-header">
+          <button class="back-link" id="backHome">← <span data-i18n="back">Genel Bakış</span></button>
+          <div class="eyebrow">
+            <span></span><span data-i18n="studioModule">STÜDYO MODÜLÜ</span>
+          </div>
+          <h1 id="toolTitle">Görsel Studio</h1>
+          <p id="toolDesc"></p>
+        </div>
+
+        <div class="tool-workspace">
+          <div class="prompt-panel">
+            <label for="promptInput" data-i18n="yourPrompt">FİKRİN / PROMPT'UN</label>
+
+            <textarea
+              id="promptInput"
+              rows="5"
+              data-placeholder="promptPlaceholder"
+              placeholder="Nasıl bir içerik oluşturmak istiyorsun?"
+            ></textarea>
+
+            <div class="prompt-controls">
+              <label class="select-label">
+                <span data-i18n="style">Stil</span>
+                <select id="styleSelect">
+                  <option data-i18n="cinematic">Sinematik</option>
+                  <option data-i18n="minimal">Minimal</option>
+                  <option data-i18n="realistic">Gerçekçi</option>
+                  <option data-i18n="fantasy">Fantezi</option>
+                </select>
+              </label>
+
+              <label class="select-label">
+                <span data-i18n="format">Format</span>
+                <select id="formatSelect">
+                  <option>16:9</option>
+                  <option>1:1</option>
+                  <option>9:16</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="primary-btn generate-btn" id="generateBtn">
+              <span data-i18n="generate">Görsel Oluştur</span>
+              <b>✧</b>
+            </button>
+
+            <p class="form-hint">Görselini oluşturmak için açıklamanı yaz ve üret butonuna bas.</p>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-top">
+              <b data-i18n="result">SONUÇ ALANI</b>
+              <span>✧ NEXORA</span>
+            </div>
+
+            <div class="empty-result">
+              <div class="empty-symbol">✧</div>
+              <b data-i18n="resultEmpty">Yaratımın burada görünecek</b>
+              <p data-i18n="resultSub">AI motoru bağlandığında oluşturduğun içerikler bu alanda gösterilecek.</p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
+
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=8"></script>
+
+  <script src="app.js?v=9"></script>
 </body>
 </html>
