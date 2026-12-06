@@ -28,18 +28,30 @@ const translations = {
     textDesc:"Senaryo, fikir, başlık ve metin oluştur.",
     quickStart:"HIZLI BAŞLANGIÇ", howItWorks:"Nasıl çalışır?",
     stepOne:"Bir stüdyo seç", stepTwo:"Fikrini ve ayarlarını gir",
-    stepThree:"AI bağlantısı aktif olduğunda üret",
-    previewTitle:"Geliştirme önizlemesi",
-    previewText:"Bu ilk sürüm arayüz ve gezinme prototipidir. Gerçek AI üretimi, güvenli sunucu bağlantıları eklendikten sonra açılacaktır.",
+    stepThree:"Görsel Studio ile üret; diğer modüller geliştirme aşamasında.",
+    previewTitle:"Geliştirme durumu",
+    previewText:"Görsel Studio aktif. Video, müzik, ses ve metin modülleri geliştirme aşamasındadır.",
     footerPreview:"İLK SÜRÜM · ÖNİZLEME", back:"Genel Bakış",
     studioModule:"STÜDYO MODÜLÜ", yourPrompt:"FİKRİN / PROMPT'UN",
     promptPlaceholder:"Nasıl bir içerik oluşturmak istiyorsun?",
     style:"Stil", format:"Format", cinematic:"Sinematik",
     minimal:"Minimal", realistic:"Gerçekçi", fantasy:"Fantezi",
-    generate:"Üretim bağlantısı bekleniyor",
-    notConnected:"Henüz bir AI sağlayıcısı bağlanmadı. Bu ekrandan gerçek üretim yapılmaz.",
+    generate:"Görsel Oluştur",
+    formHint:"NEXORA AI görsel motoru aktif. Fikrini yaz ve üretmeye başla.",
+    generating:"Görsel hazırlanıyor...",
+    download:"⬇ Görseli İndir",
+    downloading:"İndirme hazırlanıyor...",
     result:"SONUÇ ALANI", resultEmpty:"Yaratımın burada görünecek",
-    resultSub:"Oluşturduğun içerikler bu alanda gösterilecek."
+    resultSub:"Oluşturduğun içerikler bu alanda gösterilecek.",
+    promptRequired:"Önce bir görsel açıklaması yazmalısın.",
+    accountNotReady:"Hesap bağlantısı henüz hazır değil.",
+    resultMissing:"Sonuç alanı bulunamadı.",
+    loginRequired:"Devam etmek için giriş yapmalısın.",
+    imageSuccess:"Görsel başarıyla oluşturuldu!",
+    downloadStarted:"Görsel indirme başlatıldı!",
+    downloadFailed:"İndirme başlatılamadı. Görsele uzun basarak indirebilirsin.",
+    serverImageMissing:"Sunucudan görsel verisi gelmedi.",
+    upgradeMessage:"Üyelik sistemi sonraki geliştirme aşamasında eklenecek."
   },
 
   en: {
@@ -66,23 +78,49 @@ const translations = {
     textDesc:"Create scripts, ideas, headlines and copy.",
     quickStart:"QUICK START", howItWorks:"How it works",
     stepOne:"Choose a studio", stepTwo:"Enter your idea and settings",
-    stepThree:"Generate when AI integration is active",
-    previewTitle:"Development preview",
-    previewText:"This first release is a UI and navigation prototype. Real AI generation will be enabled after secure server integrations are added.",
+    stepThree:"Generate images; other modules are in development.",
+    previewTitle:"Development status",
+    previewText:"Image Studio is active. Video, music, voice and text modules are in development.",
     footerPreview:"FIRST RELEASE · PREVIEW", back:"Overview",
     studioModule:"STUDIO MODULE", yourPrompt:"YOUR IDEA / PROMPT",
     promptPlaceholder:"What would you like to create?",
     style:"Style", format:"Format", cinematic:"Cinematic",
     minimal:"Minimal", realistic:"Realistic", fantasy:"Fantasy",
-    generate:"Waiting for generation integration",
-    notConnected:"No AI provider is connected yet. This screen does not generate real content.",
+    generate:"Generate Image",
+    formHint:"NEXORA AI image engine is active. Enter your idea and start creating.",
+    generating:"Generating image...",
+    download:"⬇ Download Image",
+    downloading:"Preparing download...",
     result:"RESULT AREA", resultEmpty:"Your creation will appear here",
-    resultSub:"Your generated content will appear here."
+    resultSub:"Your generated content will appear here.",
+    promptRequired:"Please enter an image description first.",
+    accountNotReady:"Account connection is not ready yet.",
+    resultMissing:"Result area could not be found.",
+    loginRequired:"Please log in to continue.",
+    imageSuccess:"Image generated successfully!",
+    downloadStarted:"Image download started!",
+    downloadFailed:"Download failed. You can long-press the image to save it.",
+    serverImageMissing:"No image data was received from the server.",
+    upgradeMessage:"Membership will be added in a later development phase."
   }
 };
 
 let lang = "tr";
+
 const $ = selector => document.querySelector(selector);
+
+function notify(message, duration = 3500) {
+  const toast = $("#toast");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, duration);
+}
 
 function setLanguage(next) {
   lang = next;
@@ -98,8 +136,15 @@ function setLanguage(next) {
     if (value !== undefined) el.placeholder = value;
   });
 
-  const button = $("#langBtn");
-  if (button) button.textContent = lang === "tr" ? "EN" : "TR";
+  const languageButton = $("#langBtn");
+  if (languageButton) {
+    languageButton.textContent = lang === "tr" ? "EN" : "TR";
+  }
+
+  const downloadButton = $("#nexoraDownloadImage");
+  if (downloadButton) {
+    downloadButton.textContent = translations[lang].download;
+  }
 }
 
 const descriptions = {
@@ -144,7 +189,9 @@ $("#langBtn")?.addEventListener("click", () => {
 });
 
 document.querySelectorAll("[data-view]").forEach(element => {
-  element.addEventListener("click", () => showView(element.dataset.view));
+  element.addEventListener("click", () => {
+    showView(element.dataset.view);
+  });
 });
 
 $("#backHome")?.addEventListener("click", () => showView("home"));
@@ -173,42 +220,115 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================
-   NEXORA AI - IMAGE GENERATION + DOWNLOAD
+   NEXORA AI - IMAGE DOWNLOAD
+   Android-friendly Blob download
+   ========================================= */
+
+async function downloadGeneratedImage() {
+  const image = $("#nexoraGeneratedImage");
+
+  if (!image || !image.src) {
+    notify(translations[lang].downloadFailed);
+    return;
+  }
+
+  const button = $("#nexoraDownloadImage");
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = translations[lang].downloading;
+  }
+
+  try {
+    // Data URI verisini Blob'a dönüştür.
+    const response = await fetch(image.src);
+
+    if (!response.ok) {
+      throw new Error("Görsel dosyası okunamadı.");
+    }
+
+    const blob = await response.blob();
+    const objectURL = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = objectURL;
+    link.download = "NEXORA-AI-" + Date.now() + ".png";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Android tarayıcısının dosyayı işlemesi için süre tanı.
+    setTimeout(() => URL.revokeObjectURL(objectURL), 60000);
+
+    notify(translations[lang].downloadStarted);
+
+  } catch (error) {
+    console.error("NEXORA download error:", error);
+
+    // Blob yöntemi başarısız olursa doğrudan data URI indir.
+    try {
+      const fallbackLink = document.createElement("a");
+      fallbackLink.href = image.src;
+      fallbackLink.download = "NEXORA-AI-" + Date.now() + ".png";
+      fallbackLink.style.display = "none";
+
+      document.body.appendChild(fallbackLink);
+      fallbackLink.click();
+      fallbackLink.remove();
+
+      notify(translations[lang].downloadStarted);
+
+    } catch (fallbackError) {
+      console.error("NEXORA fallback download error:", fallbackError);
+      notify(translations[lang].downloadFailed);
+    }
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = translations[lang].download;
+    }
+  }
+}
+
+$("#nexoraDownloadImage")?.addEventListener("click", downloadGeneratedImage);
+
+
+/* =========================================
+   NEXORA AI - IMAGE GENERATION
    ========================================= */
 
 $("#generateBtn")?.addEventListener("click", async () => {
   const button = $("#generateBtn");
   const prompt = $("#promptInput")?.value.trim();
-  const toast = $("#toast");
-  const resultPanel = document.querySelector(".result-panel");
 
-  const notify = message => {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 3500);
-  };
+  const resultPanel = $(".result-panel");
+  const image = $("#nexoraGeneratedImage");
+  const emptyResult = $("#nexoraEmptyResult");
+  const resultActions = $("#nexoraResultActions");
+  const buttonText = button?.querySelector("span");
 
   if (!prompt) {
-    notify("Önce bir görsel açıklaması yazmalısın.");
+    notify(translations[lang].promptRequired);
     return;
   }
 
   if (!window.nexoraClient) {
-    notify("Hesap bağlantısı henüz hazır değil.");
+    notify(translations[lang].accountNotReady);
     return;
   }
 
-  if (!resultPanel) {
-    notify("Sonuç alanı bulunamadı.");
+  if (!resultPanel || !image || !resultActions) {
+    notify(translations[lang].resultMissing);
     return;
   }
 
   button.disabled = true;
-  const buttonText = button.querySelector("span");
 
   if (buttonText) {
-    buttonText.textContent = "Görsel hazırlanıyor...";
+    buttonText.textContent = translations[lang].generating;
   }
 
   try {
@@ -220,7 +340,7 @@ $("#generateBtn")?.addEventListener("click", async () => {
     const token = data.session?.access_token;
 
     if (!token) {
-      throw new Error("Devam etmek için giriş yapmalısın.");
+      throw new Error(translations[lang].loginRequired);
     }
 
     const style =
@@ -242,93 +362,53 @@ $("#generateBtn")?.addEventListener("click", async () => {
       }
     );
 
-    const result = await response.json();
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("Sunucudan geçerli bir yanıt alınamadı.");
+    }
 
     if (!response.ok) {
       throw new Error(result.error || "Görsel üretilemedi.");
     }
 
     if (!result.dataURI) {
-      throw new Error("Sunucudan görsel verisi gelmedi.");
+      throw new Error(translations[lang].serverImageMissing);
     }
 
-    resultPanel.querySelector(".empty-result")?.remove();
-
-    let image = resultPanel.querySelector("#nexoraGeneratedImage");
-
-    if (!image) {
-      image = document.createElement("img");
-      image.id = "nexoraGeneratedImage";
-      image.style.cssText =
-        "display:block;width:100%;height:auto;max-height:600px;object-fit:contain;border-radius:14px;margin-top:15px;";
-      resultPanel.appendChild(image);
-    }
-
+    // Eski görseli yenisiyle değiştir.
     image.src = result.dataURI;
     image.alt = prompt;
+    image.style.display = "block";
 
-    // Görsel indirme butonu
-    let downloadButton =
-      resultPanel.querySelector("#nexoraDownloadImage");
-
-    if (!downloadButton) {
-      downloadButton = document.createElement("button");
-      downloadButton.id = "nexoraDownloadImage";
-      downloadButton.type = "button";
-      downloadButton.textContent =
-        lang === "tr" ? "⬇ Görseli İndir" : "⬇ Download Image";
-
-      downloadButton.style.cssText = `
-        display:block;
-        width:100%;
-        margin-top:15px;
-        padding:14px;
-        border:0;
-        border-radius:10px;
-        background:linear-gradient(110deg,#762cff,#167bff);
-        color:white;
-        font-size:15px;
-        font-weight:bold;
-        cursor:pointer;
-      `;
-
-      resultPanel.appendChild(downloadButton);
-
-      downloadButton.addEventListener("click", () => {
-        const link = document.createElement("a");
-        link.href = image.src;
-        link.download = "NEXORA-AI-" + Date.now() + ".png";
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        notify(
-          lang === "tr"
-            ? "Görsel indirme başlatıldı!"
-            : "Image download started!"
-        );
-      });
-    } else {
-      downloadButton.textContent =
-        lang === "tr" ? "⬇ Görseli İndir" : "⬇ Download Image";
+    // Boş sonuç alanını gizle.
+    if (emptyResult) {
+      emptyResult.style.display = "none";
     }
 
-    notify(
-      lang === "tr"
-        ? "Görsel başarıyla oluşturuldu!"
-        : "Image generated successfully!"
-    );
+    // İndirme butonunu görünür yap.
+    resultActions.style.display = "block";
+
+    const downloadButton = $("#nexoraDownloadImage");
+
+    if (downloadButton) {
+      downloadButton.textContent = translations[lang].download;
+      downloadButton.disabled = false;
+    }
+
+    notify(translations[lang].imageSuccess);
 
   } catch (error) {
+    console.error("NEXORA image generation error:", error);
     notify("Hata: " + error.message);
 
   } finally {
     button.disabled = false;
 
     if (buttonText) {
-      buttonText.textContent =
-        lang === "tr" ? "Görsel Oluştur" : "Generate Image";
+      buttonText.textContent = translations[lang].generate;
     }
   }
 });
@@ -340,19 +420,9 @@ $("#generateBtn")?.addEventListener("click", async () => {
 
 document.querySelectorAll(".upgrade-btn").forEach(button => {
   button.addEventListener("click", () => {
-    const toast = $("#toast");
-    if (!toast) return;
-
-    toast.textContent = lang === "tr"
-      ? "Üyelik sistemi sonraki geliştirme aşamasında eklenecek."
-      : "Membership will be added in a later development phase.";
-
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2600);
+    notify(translations[lang].upgradeMessage, 2600);
   });
 });
-
-setLanguage("tr");
 
 
 /* =========================================
@@ -375,7 +445,7 @@ async function startNexoraAccount() {
       throw new Error("Supabase Publishable Key eksik veya geçersiz.");
     }
 
-    // Supabase kütüphanesini yükle
+    // Supabase kütüphanesini yükle.
     if (!window.supabase) {
       await new Promise((resolve, reject) => {
         const script = document.createElement("script");
@@ -384,9 +454,9 @@ async function startNexoraAccount() {
           "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
 
         script.onload = resolve;
-        script.onerror = () => reject(
-          new Error("Supabase kütüphanesi yüklenemedi.")
-        );
+        script.onerror = () => {
+          reject(new Error("Supabase kütüphanesi yüklenemedi."));
+        };
 
         document.head.appendChild(script);
       });
@@ -399,7 +469,7 @@ async function startNexoraAccount() {
 
     window.nexoraClient = db;
 
-    // Hesap butonu
+    // Hesap arayüzünü daha önce oluşturduysak tekrar oluşturma.
     if (document.getElementById("nexoraAccount")) return;
 
     const style = document.createElement("style");
@@ -588,7 +658,6 @@ async function startNexoraAccount() {
       showMessage("");
     }
 
-    // Profil bilgilerini al
     async function updateAccount(user) {
       if (!user) {
         account.textContent = "Giriş Yap";
@@ -611,7 +680,7 @@ async function startNexoraAccount() {
       console.log("NEXORA profil:", data);
     }
 
-    // Giriş ve kayıt
+    // Giriş ve kayıt işlemleri.
     el("nexoraForm").addEventListener("submit", async event => {
       event.preventDefault();
 
@@ -669,7 +738,6 @@ async function startNexoraAccount() {
       }
     });
 
-    // Kayıt ve giriş arasında geçiş
     el("nexoraSwitch").addEventListener("click", () => {
       setMode(mode === "login" ? "signup" : "login");
     });
@@ -680,7 +748,6 @@ async function startNexoraAccount() {
       if (event.target === modal) closeModal();
     });
 
-    // Hesap butonu
     account.addEventListener("click", async () => {
       try {
         const { data, error } = await db.auth.getSession();
@@ -713,7 +780,7 @@ async function startNexoraAccount() {
       }
     });
 
-    // İlk oturum kontrolü
+    // İlk oturum kontrolü.
     const { data: sessionData, error: sessionError } =
       await db.auth.getSession();
 
@@ -721,7 +788,7 @@ async function startNexoraAccount() {
 
     await updateAccount(sessionData.session?.user || null);
 
-    // Oturum değişikliklerini dinle
+    // Oturum değişikliklerini dinle.
     db.auth.onAuthStateChange((_event, session) => {
       updateAccount(session?.user || null);
     });
@@ -733,4 +800,5 @@ async function startNexoraAccount() {
   }
 }
 
+setLanguage("tr");
 startNexoraAccount();
